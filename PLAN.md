@@ -23,7 +23,7 @@ Python 3.11+, pytest, provider SDK (verify current docs), sentence-transformers 
 ## Schedule (deadline: 23 Dec)
 - 17 Dec: repo, PLAN/AGENTS, first commits, API access confirmed.
 - 18 Dec: end-to-end MVP (parse -> generate -> validate), CLI works.
-- 19 Dec: retrieval, regeneration loop, unit tests.
+- 19 Dec: regeneration loop, unit tests (retrieval stays a stretch goal).
 - 20 Dec: 30 eval cases, run baseline vs pipeline, results table.
 - 21 Dec: README from a clean machine, DECISIONS.md, REFLECTION.md, backup video.
 - 22 Dec: rehearsal, the author explains every module, tag v1.0.

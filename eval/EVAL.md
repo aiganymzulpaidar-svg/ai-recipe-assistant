@@ -6,7 +6,7 @@ Coverage: 10 easy (5+ common ingredients), 10 hard (3 ingredients, strict time),
 
 ## Systems compared
 - Baseline: one plain prompt to the same LLM, no retrieval, no validator.
-- Ours: normalization, retrieval, generation, validator loop.
+- Ours: ingredient parsing, generation, validator in code with one regeneration (no retrieval in v1.0).
 
 ## Metrics
 | Metric | Type | Definition |
