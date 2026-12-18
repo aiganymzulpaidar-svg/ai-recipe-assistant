@@ -21,7 +21,7 @@ python -m src.cli "eggs, rice, onion, soy sauce" --time 20 --diet vegetarian
 ```
 
 ## Assumptions
-Salt, pepper, water and oil are assumed to be in every kitchen and never count as missing. Diet checks use keyword lists in `src/validate.py`.
+Salt, pepper, black pepper, water and oil (including olive, vegetable and sunflower oil) are assumed to be in every kitchen and never count as missing. Plant-based products whose names contain a dairy word (peanut butter, almond, coconut and oat milk) are not treated as dairy. Diet checks use keyword lists in `src/validate.py`.
 
 ## Tests and evaluation
 ```bash
@@ -41,12 +41,14 @@ How to read it: the missing list is computed in code in the pipeline and by the 
 No recipe dataset is used in v1.0 (retrieval is a stretch goal). LLM provider: Groq API (model `openai/gpt-oss-120b`), called through the standard library; other providers are supported in `src/llm.py`. Libraries: pytest, pydantic, python-dotenv.
 
 ## Team and contributions
-Individual project by Aiganym Zulpaidar: all modules, tests, evaluation, documentation and demo video. Agent sessions are logged in `agent-logs/`.
+Group project (2 members). Approximate share of the work, agreed by the team: Aiganym Zulpaidar about 70%, Meruert Ziiadilda about 30%. Agent sessions are logged in `agent-logs/`.
+- Aiganym Zulpaidar: parsing, generation, pipeline, LLM client, CLI, evaluation set and scoring, manual rating, README and documentation, demo video; agent sessions 1–4.
+- Meruert Ziiadilda: worked together with Aiganym at the start of the project, on Aiganym's laptop (so those commits are under Aiganym's name); edge-case tests for the validator (diets, staples, plurals). Three of these tests failed and showed real validator bugs: "peanut butter" and "almond milk" were treated as dairy, and "black pepper" and "olive oil" were not counted as staples. Fixed in agent session 5 (`agent-logs/session-5-validator-fixes.md`).
 
 ## Limitations
 - The evaluation measures ingredient use, missing list, time and diet. It does not measure taste, realism of cooking steps or quantities; a manual rubric is not part of v1.0.
 - The validator that enforces the constraints is the same one used to score them, so the pipeline's 100% is partly by construction.
-- Diet checks use keyword lists and can miss unusual ingredient names.
+- Diet checks use keyword lists and can miss unusual ingredient names. Plant-based look-alikes are matched by exact name only, so "unsweetened almond milk" is still flagged as dairy.
 - 30 hand-written cases, one model version, one run.
 - Retrieval over real recipes is not implemented. 
-- Manual check: the author rated 10 generated recipes from 1 to 5 for logical order, clarity and feasibility. Average: 4.10 (n=10). The two weakest recipes (3 out of 5) were the chicken with potatoes, where the total time looks longer than stated and the pan is not specified as oven-safe, and the fried potatoes, where the 12-minute cooking time is optimistic even for small cubes and the onion added first may burn. Recipes usually give no exact quantities.
+- Manual check: 10 generated recipes were rated by hand (one rater) from 1 to 5 for logical order, clarity and feasibility. Average: 4.10 (n=10). The two weakest recipes (3 out of 5) were the chicken with potatoes, where the total time looks longer than stated and the pan is not specified as oven-safe, and the fried potatoes, where the 12-minute cooking time is optimistic even for small cubes and the onion added first may burn. Recipes usually give no exact quantities.

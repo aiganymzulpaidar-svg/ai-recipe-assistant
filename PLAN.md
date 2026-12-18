@@ -17,8 +17,9 @@ CLI (stretch: simple web page) that takes available ingredients, time limit and 
 ## Stack
 Python 3.11+, pytest, provider SDK (verify current docs), sentence-transformers or provider embeddings. Dataset: open recipe corpus, license checked and named in README.
 
-## Roles (individual project)
-- Aiganym Zulpaidar: all modules (parse, validate, generate, llm, cli), tests, evaluation set and scoring, README, documentation, demo video. Agent sessions logged in `agent-logs/`.
+## Roles (approximate share agreed by the team: Aiganym about 70%, Meruert about 30%)
+- Aiganym Zulpaidar: modules (parse, validate, generate, llm, cli), tests, evaluation set and scoring, README, documentation, demo video. Agent sessions 1–4 in `agent-logs/`.
+- Meruert Ziiadilda: joint work with Aiganym at the start (on Aiganym's laptop, commits under her name); validator edge-case tests and the validator fixes they required (agent session 5 in `agent-logs/`).
 
 ## Schedule (deadline: 23 Dec)
 - 17 Dec: repo, PLAN/AGENTS, first commits, API access confirmed.
@@ -26,7 +27,7 @@ Python 3.11+, pytest, provider SDK (verify current docs), sentence-transformers 
 - 19 Dec: regeneration loop, unit tests (retrieval stays a stretch goal).
 - 20 Dec: 30 eval cases, run baseline vs pipeline, results table.
 - 21 Dec: README from a clean machine, DECISIONS.md, REFLECTION.md, backup video.
-- 22 Dec: rehearsal, the author explains every module, tag v1.0.
+- 22 Dec: rehearsal, each member explains their own part and the overall pipeline, tag v1.0.
 - 23 Dec: submit.
 
 ## Risks
@@ -40,4 +41,5 @@ Payments, scraping of protected sites, personal data of others, production deplo
 ## Dated notes
 - 17 Dec: RAG moved to stretch goals because of the deadline. Main AI feature: LLM parsing, constrained generation, deterministic validator with one regeneration (agent loop).
 - 17 Dec: first end-to-end version (validate, llm, parse, generate, pipeline, cli, eval, tests) produced in an agent session; real-API behaviour not yet verified.
-- 18 Dec: first real runs on Groq succeeded; evaluation run on 30 cases (see README). Project is carried out by one author; roles above consolidated accordingly.
+- 18 Dec: first real runs on Groq succeeded; evaluation run on 30 cases (see README). At the start Meruert worked together with Aiganym on Aiganym's laptop, so all commits until 18 Dec are under Aiganym's name.
+- 19 Dec: Meruert Ziiadilda added validator edge-case tests; three failed and exposed validator bugs, fixed in agent session 5. Roles above updated.

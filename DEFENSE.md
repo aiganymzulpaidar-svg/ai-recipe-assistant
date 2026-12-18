@@ -10,6 +10,8 @@
 ## 5:00–8:30 Work with the agent (from REFLECTION.md)
 Tool and plan (paid or free, why), what was delegated, two concrete agent failures and how they were caught, what I would change, verdict on the tools.
 
+Meruert (about 1 min): wrote edge-case tests for the validator; three failed and showed real bugs (peanut butter and almond milk as dairy, black pepper and olive oil not staples); fixed with Claude Code in session 5 without changing the tests; the agent was wrong once (said the README has no staples list).
+
 ## 8:30–15:00 Questions: prepare answers
 You:
 - Open your file and explain it line by line without notes.

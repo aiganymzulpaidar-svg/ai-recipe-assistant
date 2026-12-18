@@ -21,7 +21,7 @@ Coverage: 10 easy (5+ common ingredients), 10 hard (3 ingredients, strict time),
 Rubric anchors for step quality: 1 = unusable, 3 = cookable with guessing, 5 = a beginner can follow without questions. Report the average of two raters and their disagreement.
 
 ## Reporting
-A table: metric by system (baseline vs ours), n = 30, plus 3 failure examples with the cause. State the limits: small n, the only rater is the project author, one model version, date of the run.
+A table: metric by system (baseline vs ours), n = 30, plus 3 failure examples with the cause. State the limits: small n, only one rater, one model version, date of the run.
 
 ## Files
 `eval/cases.json`, `eval/run_eval.py` (writes `eval/results.csv`), `eval/rubric_scores.csv`, results table in README.
