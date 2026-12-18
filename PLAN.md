@@ -17,10 +17,8 @@ CLI (stretch: simple web page) that takes available ingredients, time limit and 
 ## Stack
 Python 3.11+, pytest, provider SDK (verify current docs), sentence-transformers or provider embeddings. Dataset: open recipe corpus, license checked and named in README.
 
-## Roles (2 people, work in turns)
-- Aiganym (Plan A): parse, validate, tests, README.
-- Meruert (Plan B): retrieve, generate, evaluation set and scoring, demo video.
-- Both: commit daily, own sessions logged in `agent-logs/`, each person reviews the other's modules.
+## Roles (individual project)
+- Aiganym Zulpaidar: all modules (parse, validate, generate, llm, cli), tests, evaluation set and scoring, README, documentation, demo video. Agent sessions logged in `agent-logs/`.
 
 ## Schedule (deadline: 23 Dec)
 - 17 Dec: repo, PLAN/AGENTS, first commits, API access confirmed.
@@ -28,7 +26,7 @@ Python 3.11+, pytest, provider SDK (verify current docs), sentence-transformers 
 - 19 Dec: retrieval, regeneration loop, unit tests.
 - 20 Dec: 30 eval cases, run baseline vs pipeline, results table.
 - 21 Dec: README from a clean machine, DECISIONS.md, REFLECTION.md, backup video.
-- 22 Dec: rehearsal, each member explains own modules, tag v1.0.
+- 22 Dec: rehearsal, the author explains every module, tag v1.0.
 - 23 Dec: submit.
 
 ## Risks
@@ -41,4 +39,5 @@ Payments, scraping of protected sites, personal data of others, production deplo
 
 ## Dated notes
 - 17 Dec: RAG moved to stretch goals because of the deadline. Main AI feature: LLM parsing, constrained generation, deterministic validator with one regeneration (agent loop).
-- 17 Dec: first end-to-end version (validate, llm, parse, generate, pipeline, cli, eval, tests) produced in an agent session; real-API behaviour not yet verified, to be checked by the team.
+- 17 Dec: first end-to-end version (validate, llm, parse, generate, pipeline, cli, eval, tests) produced in an agent session; real-API behaviour not yet verified.
+- 18 Dec: first real runs on Groq succeeded; evaluation run on 30 cases (see README). Project is carried out by one author; roles above consolidated accordingly.

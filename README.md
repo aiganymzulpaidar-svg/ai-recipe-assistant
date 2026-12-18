@@ -3,7 +3,7 @@
 Suggests recipes from the ingredients you have, your time limit and diet. Returns step-by-step instructions and the list of missing ingredients.
 
 ## How it works
-Free-text ingredients -> LLM parsing to structure -> retrieval of candidate recipes -> LLM generation under constraints -> code validator (ingredients, missing list, time, diet) with one regeneration on failure. See PLAN.md.
+Free-text ingredients -> LLM parsing to structure -> LLM generation under constraints -> code validator (ingredients, missing list, time, diet) with one regeneration on failure. Retrieval over a recipe corpus is a stretch goal and is not in v1.0 (see PLAN.md, dated note of 17 Dec).
 
 ## Setup (clean machine)
 ```bash
@@ -11,7 +11,8 @@ git clone <repo-url>
 cd <repo>
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env    # put your key and LLM_MODEL (a current model name from the provider docs) into .env
+cp .env.example .env    # Windows: copy .env.example .env
+# in .env set LLM_PROVIDER, LLM_MODEL and the matching API key (never commit .env)
 ```
 
 ## Run
@@ -24,16 +25,27 @@ Salt, pepper, water and oil are assumed to be in every kitchen and never count a
 
 ## Tests and evaluation
 ```bash
-pytest
-python eval/run_eval.py     # writes eval/results.csv
+python -m pytest
+python eval/run_eval.py     # writes eval/results.csv and eval/summary.md
 ```
-Results table: [to fill after the run: baseline vs pipeline, n = 30].
+Results of the run on 30 cases (29 normal cases plus 1 empty-input case, which both systems refused correctly). Provider: Groq, model `openai/gpt-oss-120b`. Metrics are computed automatically against the ground-truth ingredient list:
+
+| System | n | Valid JSON | Ingredient adherence | Missing list correct | Time ok | Diet ok |
+|---|---|---|---|---|---|---|
+| baseline (single prompt) | 29 | 100% | 94% | 7% | 100% | 97% |
+| pipeline (validator + one retry) | 29 | 100% | 100% | 100% | 100% | 100% |
+
+How to read it: the missing list is computed in code in the pipeline and by the model in the baseline, so the 7% vs 100% gap shows what moving that step into code gives, not that the model got smarter. The other metrics are checked by the same validator that the pipeline uses internally, so the pipeline is expected to score high on them.
 
 ## Data and third-party components
-[Name the recipe dataset, its license, the LLM provider, libraries.]
+No recipe dataset is used in v1.0 (retrieval is a stretch goal). LLM provider: Groq API (model `openai/gpt-oss-120b`), called through the standard library; other providers are supported in `src/llm.py`. Libraries: pytest, pydantic, python-dotenv.
 
 ## Team and contributions
-Aiganym: parse, validate, tests, README. Meruert: retrieve, generate, evaluation, demo video.
+Individual project by Aiganym Zulpaidar: all modules, tests, evaluation, documentation and demo video. Agent sessions are logged in `agent-logs/`.
 
 ## Limitations
-[Fill from the real evaluation.]
+- The evaluation measures ingredient use, missing list, time and diet. It does not measure taste, realism of cooking steps or quantities; a manual rubric is not part of v1.0.
+- The validator that enforces the constraints is the same one used to score them, so the pipeline's 100% is partly by construction.
+- Diet checks use keyword lists and can miss unusual ingredient names.
+- 30 hand-written cases, one model version, one run.
+- Retrieval over real recipes is not implemented.

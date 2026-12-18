@@ -4,22 +4,22 @@
 1. 20 s: problem in one sentence, who the user is.
 2. 2 min: input "eggs, rice, onion, soy sauce, 20 minutes" -> recipe, steps, missing list.
 3. 1 min: constraint case (vegetarian, 15 minutes) showing the validator catching or rejecting a bad draft.
-4. 1 min: architecture slide: normalization, retrieval, generation, validator.
+4. 1 min: architecture slide: parsing, generation, validator with one retry (retrieval = stretch goal).
 5. 40 s: evaluation table, baseline vs ours, one honest limitation.
 
 ## 5:00–8:30 Work with the agent (from REFLECTION.md)
-Tool and plan (paid or free, why), what was delegated, two concrete agent failures and how they were caught, what we would change, verdict on the tools.
+Tool and plan (paid or free, why), what was delegated, two concrete agent failures and how they were caught, what I would change, verdict on the tools.
 
 ## 8:30–15:00 Questions: prepare answers
-Every member:
+You:
 - Open your file and explain it line by line without notes.
 - Why this design decision, and what was the alternative?
 - Which agent output did you reject or fix? Show the commit.
 
-Group:
+Project:
 - How do you prevent invented ingredients? (validator, set difference computed in code)
-- What does the evaluation show and where is it weak? (n = 30, raters are us, one model version)
-- Why retrieval at all? (grounding in real recipes, fewer hallucinated steps; show metric difference)
+- What does the evaluation show and where is it weak? (n = 30, metrics partly by construction, one model, one run)
+- Why no retrieval in v1.0? (deadline; what it would add: grounding in real recipes; how it would be evaluated)
 - What happens with non-food input or an empty pantry?
 - Why paid or free tools, and what did the limits cost you?
 - What is in the repository that nobody on the team can explain? (answer: nothing; know every file)
