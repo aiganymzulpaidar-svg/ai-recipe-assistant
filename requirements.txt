@@ -1,0 +1,4 @@
+# Pin exact versions after the first install (pip freeze), the agent must check current docs.
+pytest
+pydantic
+python-dotenv
