@@ -1,6 +1,6 @@
 # Proposal: AI Recipe Assistant — What Can I Cook?
 
-Author: Aiganym Zulpaidar (individual project), Narxoz
+Author: Aiganym Zulpaidar, Ziiadilda Meruert (group project), Narxoz
 
 ## 1. Problem and user
 Students and busy people open the fridge, see a handful of ingredients and cannot decide what to cook. Recipe sites search by dish name, not by what the user already has, and rarely state exactly what is missing. The user is a student or working adult who has 4–10 ingredients at home, 15–60 minutes and sometimes a dietary constraint (vegetarian, halal, no gluten).
@@ -15,8 +15,7 @@ Pipeline (LLM does the language work, code does the checking):
 Evaluation (details in EVAL.md): 30 hand-written test cases; automatic metrics (ingredient adherence, missing-list correctness, time and diet compliance) and, if time allows, a 1–5 rubric for step quality scored by the author. Baseline: the same model with a single plain prompt and no retrieval or validator. I report the difference per metric.
 
 ## 3. Agentic tool(s)
-Claude (chat session for the first version) and Claude Code for later logged sessions. [Fill: plan or cost, model used.] Any switch is recorded in DECISIONS.md.
-
+Claude (chat session for the first version) and Claude Code for later logged sessions. Plan: Claude Pro subscription (no extra cost); model in Claude Code: Opus 5.5. Any switch is recorded in DECISIONS.md.
 ## 4. MVP and stretch goals
 MVP (checkpoint): text input of ingredients, time and diet; one recipe returned with steps and a missing-ingredients list; validator running; CLI or simple web page.
 Stretch 1: photo of the fridge to ingredient list (vision model).
