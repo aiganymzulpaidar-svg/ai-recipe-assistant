@@ -1,4 +1,4 @@
-from src.validate import normalize, score_recipe, true_missing, validate
+from src.validate import forbidden_for_diet, normalize, score_recipe, true_missing, validate
 
 
 def recipe(**kw):
@@ -75,3 +75,22 @@ def test_schema_errors():
 def test_score_recipe():
     s = score_recipe(recipe(ingredients=["egg", "onion"], missing_ingredients=[]), AVAIL, 20, None)
     assert s["adherence"] == 0.5 and s["missing_correct"] is False and s["time_ok"] and s["diet_ok"]
+
+
+# --- Edge cases (Meruert) ---
+
+def test_halal_blocks_bacon_any_case():
+    assert forbidden_for_diet("Bacon", "halal")
+
+
+def test_vegan_eggplant_is_not_egg():
+    assert not forbidden_for_diet("eggplant", "vegan")
+
+
+def test_normalize_plural_potatoes():
+    assert normalize("Potatoes") == "potato"
+
+
+def test_salt_and_water_need_no_declaration():
+    r = recipe(ingredients=["egg", "rice", "salt", "water"], missing_ingredients=[])
+    assert validate(r, AVAIL, 20) == []
