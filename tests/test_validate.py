@@ -94,3 +94,16 @@ def test_normalize_plural_potatoes():
 def test_salt_and_water_need_no_declaration():
     r = recipe(ingredients=["egg", "rice", "salt", "water"], missing_ingredients=[])
     assert validate(r, AVAIL, 20) == []
+
+
+def test_peanut_butter_is_not_dairy():
+    assert not forbidden_for_diet("peanut butter", "lactose-free")
+
+
+def test_almond_milk_is_vegan():
+    assert not forbidden_for_diet("almond milk", "vegan")
+
+
+def test_black_pepper_and_olive_oil_are_staples():
+    r = recipe(ingredients=["egg", "rice", "black pepper", "olive oil"], missing_ingredients=[])
+    assert validate(r, AVAIL, 20) == []

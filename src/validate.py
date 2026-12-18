@@ -9,7 +9,13 @@ from __future__ import annotations
 import re
 
 # Assumed to be in every kitchen. Documented in README.
-STAPLES = {"salt", "pepper", "water", "oil"}
+STAPLES = {
+    "salt", "pepper", "black pepper", "water",
+    "oil", "olive oil", "vegetable oil", "sunflower oil",
+}
+
+# Plant-based products whose names contain a dairy word; never diet violations.
+PLANT_BASED = {"peanut butter", "almond milk", "coconut milk", "oat milk"}
 
 DIET_FORBIDDEN: dict[str, list[str]] = {
     "vegetarian": [
@@ -54,6 +60,8 @@ def forbidden_for_diet(ingredient: str, diet: str | None) -> bool:
     if not diet or diet not in DIET_FORBIDDEN:
         return False
     n = normalize(ingredient)
+    if n in PLANT_BASED:
+        return False
     return any(re.search(rf"\b{re.escape(kw)}s?\b", n) for kw in DIET_FORBIDDEN[diet])
 
 
