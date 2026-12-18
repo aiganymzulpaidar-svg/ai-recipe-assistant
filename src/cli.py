@@ -8,6 +8,29 @@ from src import pipeline
 from src.llm import LLMError
 from src.validate import DIET_FORBIDDEN
 
+# Typographic characters that LLMs emit but default Windows console fonts
+# (cmd: Consolas, Lucida Console, raster) lack, so they render as boxes.
+_CONSOLE_SAFE = str.maketrans({
+    "\u2010": "-",  # hyphen
+    "\u2011": "-",  # non-breaking hyphen
+    "\u2012": "-",  # figure dash
+    "\u2013": "-",  # en dash
+    "\u2014": "-",  # em dash
+    "\u2212": "-",  # minus sign
+    "\u00a0": " ",  # no-break space
+    "\u202f": " ",  # narrow no-break space
+    "\u00ad": None,  # soft hyphen
+})
+
+
+def console_safe(text: str) -> str:
+    """Replace dashes and spaces that Windows console fonts cannot display."""
+    return text.translate(_CONSOLE_SAFE)
+
+
+def _out(text: str) -> None:
+    print(console_safe(text))
+
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="AI Recipe Assistant")
@@ -20,19 +43,19 @@ def main(argv=None) -> int:
     try:
         res = pipeline.run(args.ingredients, args.time, args.diet, args.lang)
     except LLMError as e:
-        print(f"Error: LLM request failed: {e}", file=sys.stderr)
+        print(console_safe(f"Error: LLM request failed: {e}"), file=sys.stderr)
         return 1
     if res.recipe is None:
-        print("No recipe: " + "; ".join(res.violations))
+        _out("No recipe: " + "; ".join(res.violations))
         return 1
     r = res.recipe
-    print(f"{r['title']}  ({r['time_minutes']} min)")
-    print("Ingredients:", ", ".join(r["ingredients"]))
-    print("Missing:", ", ".join(r["missing_ingredients"]) or "nothing")
+    _out(f"{r['title']}  ({r['time_minutes']} min)")
+    _out("Ingredients: " + ", ".join(r["ingredients"]))
+    _out("Missing: " + (", ".join(r["missing_ingredients"]) or "nothing"))
     for i, step in enumerate(r["steps"], 1):
-        print(f"{i}. {step}")
+        _out(f"{i}. {step}")
     if res.violations:
-        print("\nWarning, the recipe did not pass all checks: " + "; ".join(res.violations))
+        _out("\nWarning, the recipe did not pass all checks: " + "; ".join(res.violations))
         return 2
     return 0
 
