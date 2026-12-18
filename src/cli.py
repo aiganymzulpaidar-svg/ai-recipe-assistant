@@ -5,6 +5,7 @@ import argparse
 import sys
 
 from src import pipeline
+from src.llm import LLMError
 from src.validate import DIET_FORBIDDEN
 
 
@@ -16,7 +17,11 @@ def main(argv=None) -> int:
     p.add_argument("--lang", default="en", help="language of title and steps")
     args = p.parse_args(argv)
 
-    res = pipeline.run(args.ingredients, args.time, args.diet, args.lang)
+    try:
+        res = pipeline.run(args.ingredients, args.time, args.diet, args.lang)
+    except LLMError as e:
+        print(f"Error: LLM request failed: {e}", file=sys.stderr)
+        return 1
     if res.recipe is None:
         print("No recipe: " + "; ".join(res.violations))
         return 1
