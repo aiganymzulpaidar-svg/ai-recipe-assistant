@@ -48,4 +48,5 @@ Individual project by Aiganym Zulpaidar: all modules, tests, evaluation, documen
 - The validator that enforces the constraints is the same one used to score them, so the pipeline's 100% is partly by construction.
 - Diet checks use keyword lists and can miss unusual ingredient names.
 - 30 hand-written cases, one model version, one run.
-- Retrieval over real recipes is not implemented.
+- Retrieval over real recipes is not implemented. 
+- Manual check: the author rated 10 generated recipes from 1 to 5 for logical order, clarity and feasibility. Average: 4.10 (n=10). The two weakest recipes (3 out of 5) were the chicken with potatoes, where the total time looks longer than stated and the pan is not specified as oven-safe, and the fried potatoes, where the 12-minute cooking time is optimistic even for small cubes and the onion added first may burn. Recipes usually give no exact quantities.
