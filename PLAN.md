@@ -26,9 +26,9 @@ Python 3.11+, pytest, provider SDK (verify current docs), sentence-transformers 
 - 18 Dec: end-to-end MVP (parse -> generate -> validate), CLI works.
 - 19 Dec: regeneration loop, unit tests (retrieval stays a stretch goal).
 - 20 Dec: 30 eval cases, run baseline vs pipeline, results table.
-- 21 Dec: README from a clean machine, DECISIONS.md, REFLECTION.md, backup video.
-- 22 Dec: rehearsal, each member explains their own part and the overall pipeline, tag v1.0.
-- 23 Dec: submit.
+- 19 Dec: README from a clean machine, DECISIONS.md, REFLECTION.md, backup video.
+- 20 Dec: rehearsal, each member explains their own part and the overall pipeline, tag v1.0.
+- 21 Dec: submit.
 
 ## Risks
 Free API limits run out: planning with the strongest model, routine edits with a cheaper one, short focused sessions, cache LLM responses in eval.
