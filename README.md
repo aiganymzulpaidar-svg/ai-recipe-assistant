@@ -41,15 +41,20 @@ How to read it: the missing list is computed in code in the pipeline and by the 
 No recipe dataset is used in v1.0 (retrieval is a stretch goal). LLM provider: Groq API (model `openai/gpt-oss-120b`), called through the standard library; other providers are supported in `src/llm.py`. Libraries: pytest, pydantic, python-dotenv.
 
 ## Demo
-The demo is shown live during the defense. Commands: python -m src.cli "eggs, rice, onion, soy sauce" --time 20 --diet vegetarian ; python -m src.cli "eggs, rice" --time 15 ; python -m pytest
+The demo is shown live during the defense (no recorded video). Commands:
+```bash
+python -m src.cli "eggs, rice, onion, soy sauce" --time 20 --diet vegetarian
+python -m src.cli "eggs, rice" --time 15
+python -m pytest
+```
 
 ## Team and contributions
 Group project (2 members). Approximate share of the work, agreed by the team: Aiganym Zulpaidar about 70%, Meruert Ziiadilda about 30%. Agent sessions are logged in `agent-logs/`.
-- Aiganym Zulpaidar: parsing, generation, pipeline, LLM client, CLI, evaluation set and scoring, manual rating, README and documentation, demo video; agent sessions 1–4.
+- Aiganym Zulpaidar: parsing, generation, pipeline, LLM client, CLI, evaluation set and scoring, manual rating, README and documentation; agent sessions 1–4.
 - Meruert Ziiadilda: worked together with Aiganym at the start of the project, on Aiganym's laptop (so those commits are under Aiganym's name); edge-case tests for the validator (diets, staples, plurals). Three of these tests failed and showed real validator bugs: "peanut butter" and "almond milk" were treated as dairy, and "black pepper" and "olive oil" were not counted as staples. Fixed in agent session 5 (`agent-logs/session-5-validator-fixes.md`).
 
 ## Limitations
-- The evaluation measures ingredient use, missing list, time and diet. It does not measure taste, realism of cooking steps or quantities; a manual rubric is not part of v1.0.
+- The evaluation measures ingredient use, missing list, time and diet. It does not measure taste or quantities. Realism of cooking steps was checked only by hand on 10 recipes (see the manual check below).
 - The validator that enforces the constraints is the same one used to score them, so the pipeline's 100% is partly by construction.
 - Diet checks use keyword lists and can miss unusual ingredient names. Plant-based look-alikes are matched by exact name only, so "unsweetened almond milk" is still flagged as dairy.
 - 30 hand-written cases, one model version, one run.

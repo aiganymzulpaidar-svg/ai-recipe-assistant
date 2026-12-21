@@ -28,5 +28,5 @@ Stretch 2: substitution suggestions for missing ingredients and a shopping list.
 - No personal data of other people is collected.
 
 ## 6. Roles (approximate share: Aiganym about 70%, Meruert about 30%)
-- Aiganym Zulpaidar: ingredient parsing, generation prompts, validator, tests, evaluation set and scoring, README, demo video, logs and documentation.
+- Aiganym Zulpaidar: ingredient parsing, generation prompts, validator, tests, evaluation set and scoring, README, logs and documentation.
 - Meruert Ziiadilda: joint work with Aiganym at the start, validator edge-case tests and validator fixes, own agent session log.

@@ -1,6 +1,6 @@
 # Defense script (15 minutes)
 
-## 0:00–5:00 Live demo (backup video 2–3 min ready on the laptop)
+## 0:00–5:00 Live demo (no backup video; commands are prepared in the terminal)
 1. 20 s: problem in one sentence, who the user is.
 2. 2 min: input "eggs, rice, onion, soy sauce, 20 minutes" -> recipe, steps, missing list.
 3. 1 min: constraint case (vegetarian, 15 minutes) showing the validator catching or rejecting a bad draft.
