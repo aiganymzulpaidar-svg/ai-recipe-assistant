@@ -41,7 +41,7 @@ How to read it: the missing list is computed in code in the pipeline and by the 
 No recipe dataset is used in v1.0 (retrieval is a stretch goal). LLM provider: Groq API (model `openai/gpt-oss-120b`), called through the standard library; other providers are supported in `src/llm.py`. Libraries: pytest, pydantic, python-dotenv.
 
 ## Demo
-The demo is shown live during the defense. A short silent screen recording of the same demo (about 2.5 min) is a backup: https://drive.google.com/drive/folders/1V_c5wYw-fkBL5PTA5FOgWV7fbZCKH30-?usp=drive_link
+The demo is shown live during the defense. A short screen recording of the same demo is a backup: https://drive.google.com/drive/folders/1V_c5wYw-fkBL5PTA5FOgWV7fbZCKH30-?usp=drive_link
 Commands:
 ```bash
 python -m src.cli "eggs, rice, onion, soy sauce" --time 20 --diet vegetarian
